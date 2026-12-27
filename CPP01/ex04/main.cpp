@@ -50,6 +50,12 @@ int	main(int argc, char **argv)
 		std::cerr << "Error: cannot open " << filename << std::endl;
 		return (1);
 	}
+	in.peek();						// una cartella si apre senza errori, ma non si può leggere
+	if (in.bad())
+	{
+		std::cerr << "Error: cannot read " << filename << std::endl;
+		return (1);
+	}
 	std::stringstream	buffer;
 	buffer << in.rdbuf();			// "versa" tutto il contenuto del file nello stringstream
 	std::string	content = buffer.str();
